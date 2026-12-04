@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://giotagliavini.github.io/sitemap.xml
