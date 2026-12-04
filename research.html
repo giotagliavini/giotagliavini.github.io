@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research - Giorgia Tagliavini</title>
+<meta name="description" content="Ongoing and completed research projects: snow particle aerodynamics, unsaturated porous-media flow, prosthetic heart valves, boiling.">
+<meta property="og:title" content="Research - Giorgia Tagliavini">
+<meta property="og:description" content="Ongoing and completed research projects: snow particle aerodynamics, unsaturated porous-media flow, prosthetic heart valves, boiling.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://giotagliavini.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Giorgia Tagliavini, computational fluid dynamics researcher">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0b0d">
+<script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#e8e4e6";}}catch(e){}</script>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+
+<main id="main">
+<h1 class="sr-only">Research</h1>
+
+<h2>Ongoing projects</h2>
+
+<h3>SNOW-ORACLE: snowflakes falling in the atmosphere</h3>
+<p class="meta"><span class="label">Repository:</span> <a href="https://github.com/techMathGroup/openHFDIB-DEM/tree/3.0_com_snowflakes">openHFDIB-DEM (snowflake branch)</a><br>
+   <span class="label">Principal investigator:</span> Giorgia Tagliavini (Empa)<br>
+   <span class="label">Collaborators:</span> Martin Isoz (Institute of Thermomechanics, Czech Academy of Sciences; <a href="https://github.com/techMathGroup/openHFDIB-DEM">original code</a>), Chris Westbrook (University of Reading), Pascal Corso (Swiss Data Science Center, ETH Zurich)</p>
+<p>The fall speed, orientation and growth rate of snowflakes are among the largest uncertainties in
+   snowfall forecasting, with consequences for aviation, transport, water management and radar-based
+   precipitation estimates. Weather models and radar retrievals still treat snow as spheres or spheroids
+   and handle fall speed, vapor exchange and aggregation as separate empirical recipes: free-fall studies
+   have never addressed realistic snowflakes, ventilation coefficients rest on a few idealized shapes,
+   and aggregation relies on prescribed collision efficiencies. SNOW-ORACLE builds on openHFDIB-DEM, an
+   OpenFOAM library that couples a fictitious-domain immersed-boundary method with a discrete element
+   method, so that particles of any shape can fall, rotate and collide freely. Extended to heat and vapor transport, the framework is designed to show how shape controls
+   drag, fall speed and falling motion (steady, fluttering or tumbling), the heat and vapor exchange that
+   drives crystal growth and sublimation, and the encounters that lead to aggregation. The same approach applies to other
+   complex-shaped particles in the environment, such as volcanic ash, coarse mineral dust and microplastic
+   fragments in the atmosphere, or sediment grains and rigid litter in rivers and the sea, and can be
+   coupled with thermal or reactive processes.</p>
+<figure class="media wide">
+  <video class="paper" src="snowflake-fall.mp4" poster="snowflake-fall.jpg" width="1280" height="534"
+         data-autoplay muted loop playsinline preload="none"
+         aria-label="Animation of three snow crystals falling freely, with their wake structures coloured by vertical vorticity"></video>
+  <figcaption>Free fall of two dendritic crystals (D1, DP) and a hexagonal plate (HP) simulated at
+    different Reynolds numbers with openHFDIB-DEM, with the wake structures extracted using the
+    <i>Q</i>-criterion and coloured by vertical vorticity.</figcaption>
+</figure>
+
+<h3>Infiltration in unsaturated porous media</h3>
+<p class="meta"><span class="label">Repository:</span> <a href="https://github.com/giotagliavini/onePhaseMixtureFoam">onePhaseMixtureFoam</a><br>
+   <span class="label">Code development:</span> Giorgia Tagliavini (Empa)<br>
+   <span class="label">Mathematical formulation:</span> Ivan Lunati (Empa)</p>
+<p>Gravity-driven infiltration into dry porous media often produces non-monotonic wetting profiles,
+   such as saturation overshoot and gravity fingering, that the Richards equation cannot reproduce without
+   higher-order terms. <i>onePhaseMixtureFoam</i> is a hyperbolic mixture-theory solver built in OpenFOAM.
+   Instead of the Darcy-Buckingham law, it solves the full Navier-Stokes momentum equation for water, with
+   a Darcy drag towards the rigid matrix and an inviscid air phase. A second viscosity acts as a
+   finite-rate capillary-pressure relaxation, and separate wetting and drainage curves describe
+   hysteresis. The solver reproduces measured saturation overshoot over five orders of magnitude of
+   infiltration rate and, in two dimensions, the measured finger tip velocity and width. The framework can
+   be extended to reactive transport and non-isothermal processes.</p>
+<figure class="media">
+  <video class="paper" src="porous-fingers.mp4" poster="porous-fingers.jpg" width="1228" height="720"
+         data-autoplay muted loop playsinline preload="none"
+         aria-label="Animation of gravity fingers forming in two dimensions at three flow rates"></video>
+  <figcaption>2D gravity fingers forming at three non-dimensional flow rates <i>R</i><sub>s</sub>,
+    following the experiments of Glass et al. (<a href="https://doi.org/10.1029/WR025i006p01195">1989</a>).</figcaption>
+</figure>
+
+<h3>Calcification risk in prosthetic aortic valves</h3>
+<p class="meta"><span class="label">Principal investigator:</span> <a href="https://pascal-corso.github.io/">Pascal Corso</a> (Swiss Data Science Center, ETH Zurich)</p>
+<p>Calcification shortens the life of prosthetic heart valves, and where it starts depends on how
+   the valve design shapes the flow around it. The project uses fully coupled fluid-structure
+   interaction simulations of prosthetic aortic valves, together with data-driven analysis of the
+   resulting flow and leaflet dynamics, to understand and predict calcification risk.</p>
+<figure class="media wide">
+  <video class="paper" src="valve-ftle.mp4" poster="valve-ftle.jpg" width="1490" height="370"
+         data-autoplay muted loop playsinline preload="none"
+         aria-label="Animation of prosthetic aortic valve leaflets made of bovine pericardium, porcine tissue and a silicone-based elastomer, colored by finite-time Lyapunov exponent"></video>
+  <figcaption>V-shaped leaflet of the prosthetic aortic valve made of bovine pericardium (left), porcine
+    tissue (middle) and a silicone-based elastomer (right), colored according to the leaflet-strain-based
+    finite-time Lyapunov exponent (FTLE)
+    (DOI: <a href="https://doi.org/10.1038/s41746-026-03212-1">10.1038/s41746-026-03212-1</a>).</figcaption>
+</figure>
+
+<h2>Completed projects</h2>
+
+<h3>Boiling and interfacial mass transfer</h3>
+<p class="meta"><span class="label">Period:</span> 2022-2023<br>
+   <span class="label">Repository:</span> <a href="https://github.com/DelNov/T-Flows">T-Flows</a><br>
+   <span class="label">Collaborators:</span> Bojan Niceno, Yohei Sato (Paul Scherrer Institut)</p>
+<p>Boiling simulations usually close the interfacial mass transfer with empirical parameters fitted
+   case by case. I co-developed a Volume-of-Fluid module for the unstructured code T-Flows and a
+   temperature-gradient extrapolation method that computes the mass transfer from the resolved
+   temperature field, improving the accuracy of phase-change simulations.</p>
+<figure class="media">
+  <img class="for-dark" src="bubble-growth.jpg" width="1408" height="616" loading="lazy"
+       alt="Three stages of a 3D rising bubble, with the temperature gradient magnitude on the surrounding mesh">
+  <img class="for-light" src="bubble-growth-light.jpg" width="1408" height="616" loading="lazy"
+       alt="Three stages of a 3D rising bubble, with the temperature gradient magnitude on the surrounding mesh">
+  <figcaption>Temperature gradient field of a 3D rising bubble with improved interfacial mass transfer
+    (<a href="https://github.com/DelNov/T-Flows">T-Flows</a>).</figcaption>
+</figure>
+
+<h3>Metabolism of biofilm landscapes</h3>
+<p class="meta"><span class="label">Period:</span> 2021<br>
+   <span class="label">Collaborators:</span> Tom Battin (EPFL), Markus Holzner (ETH Zurich)</p>
+<p>CFD of flow and oxygen transport over phototrophic biofilm patches, used to derive patch-scale
+   photosynthesis and respiration rates from experimental measurements.</p>
+<figure class="media">
+  <a href="biofilm-fig6.webp" title="Open full size"><img class="paper" src="biofilm-fig6.webp" width="1914" height="1171" loading="lazy"
+       alt="Streamline plots of oxygen transport within biofilm patches under slow and fast flow, coloured by the ratio of advective to diffusive fluxes"></a>
+  <figcaption>Numerical simulations of the O<sub>2</sub> transport within the biofilm patches for slow and fast flow
+    conditions. The streamline plots depict log<sub>10</sub> of the ratio between advective (<i>J</i><sub>c</sub>) and
+    diffusive (<i>J</i><sub>d</sub>) fluxes within the biofilm
+    (DOI: <a href="https://doi.org/10.1038/s41522-022-00269-0">10.1038/s41522-022-00269-0</a>).</figcaption>
+</figure>
+
+<h3>Drag and wakes of complex-shaped snowflakes (PhD thesis)</h3>
+<p class="meta"><span class="label">Period:</span> 2018-2022<br>
+   <span class="label">Thesis:</span> <a href="https://doi.org/10.3929/ethz-b-000560502">ETH Research Collection</a><br>
+   <span class="label">Supervisors:</span> Roman Stocker, Markus Holzner (ETH Zurich)<br>
+   <span class="label">Collaborators:</span> Chris Westbrook, Mark McCorquodale (University of Reading)</p>
+<p>My doctoral thesis at ETH Zurich studied how the irregular shapes of snowflakes affect their drag,
+   settling velocity and wakes, using Delayed-Detached Eddy Simulations of fixed crystals validated
+   against 3D-printed analogs (Re = 50-2200). Averaging the drag over the orientations of the minimum and
+   maximum eigenvalues of the inertia tensor gives a good estimate, while existing correlations for
+   non-spherical particles err by about 50%. At higher Reynolds numbers, shape and unsteady motion control
+   the wake, and a fixed particle no longer represents a freely falling one.</p>
+<figure class="media">
+  <video src="snowflake-wake.mp4" poster="snowflake-wake.jpg" width="1420" height="652"
+         data-autoplay muted loop playsinline preload="none"
+         aria-label="Animation of the unsteady wake behind a snowflake aggregate"></video>
+  <figcaption>Wake flow of a snowflake aggregate at Re = 1500, with streamlines rendered by line integral
+    convolution (LIC) (DOI: <a href="https://doi.org/10.1063/5.0064902">10.1063/5.0064902</a>).</figcaption>
+</figure>
+
+<h3>Fruit cooling in refrigerated supply chains</h3>
+<p class="meta"><span class="label">Period:</span> 2017-2018<br>
+   <span class="label">Collaborators:</span> Thijs Defraeye, Jan Carmeliet (Empa)</p>
+<p>Coupled CFD-biochemical models (digital twins) that predict where and when fruit quality is lost
+   in the cold chain, applied with Swiss fruit exporters.</p>
+
+<h3>Twin-screw extrusion and industrial food processing</h3>
+<p class="meta"><span class="label">Period:</span> 2015-2017<br>
+   <span class="label">Collaborators:</span> Roberto Montanari, Federico Solari (University of Parma)</p>
+<p>CFD of a co-rotating twin-screw extruder for starch-based snacks with a non-Newtonian dough model,
+   and other industrial thermo-fluid processes.</p>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="site.js"></script>
+</body>
+</html>
