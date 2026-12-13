@@ -98,7 +98,7 @@ const LINKS_RIGHT = [
 
   const footer = document.getElementById("site-footer");
   if (footer) {
-    footer.innerHTML = `${SPRIG}<div>© ${new Date().getFullYear()} ${NAME} · Last updated ${LAST_UPDATED}</div>`;
+    footer.innerHTML = `${SPRIG}<div>© ${new Date().getFullYear()} ${NAME}<br>Last updated ${LAST_UPDATED}</div>`;
   }
 })();
 
@@ -110,6 +110,10 @@ const LINKS_RIGHT = [
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   vids.forEach(v => {
     v.muted = true;
+    v.tabIndex = 0;
+    v.addEventListener("keydown", e => {
+      if (e.key === " " || e.key === "Enter") { e.preventDefault(); v.click(); }
+    });
     v.addEventListener("click", () => {
       if (v.paused) { v.dataset.userPaused = ""; v.play(); }
       else { v.dataset.userPaused = "1"; v.pause(); }

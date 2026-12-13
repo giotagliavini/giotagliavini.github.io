@@ -1,3 +1,8 @@
+/* Hallmark · checked: 2026-12-13 · genre: editorial (inferred: a researcher's academic site)
+ * floor: 0 FAIL · fixed: 9 (7a, 9, 10, 26b, 34, 48, 63, F1, F3) · structural: 3 printed (8, 44, 58)
+ * copy: verbatim
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · waive 24b · .portrait padding sets the gap inside the double frame · the 6px inset between the portrait and its Victorian red frame was set by eye */
 /* ---------- Fonts (self-hosted, SIL Open Font License) ---------- */
 @font-face { font-family: "Amarante"; src: url("fonts/amarante-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
@@ -21,6 +26,11 @@
   --name-hover: #ffffff;
   --glow: #161217;        /* centre of the header gradient */
   --scroll: #3a2a2e;
+  --font-body: "Work Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Amarante", Georgia, serif;   /* name, subtitle, header links, menu */
+  --font-title: "Cinzel", Georgia, serif;       /* section titles */
+  --paper: #fcfbfb;       /* panel behind figures from papers */
+  --on-accent: #fbf7f2;   /* text on the red selection */
   --max: 45rem;          /* about 75 characters per line */
   color-scheme: dark;
 }
@@ -36,7 +46,7 @@
   --frame: #9b0e17;
   --rule: #d3cbcf;
   --link-hover: #c21822;
-  --name-hover: #000000;
+  --name-hover: #140e11;
   --glow: #fbfafa;
   --scroll: #c4b9be;
   color-scheme: light;
@@ -46,7 +56,7 @@
 html { background: var(--bg); }
 body {
   margin: 0;
-  font-family: "Work Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: var(--font-body);
   font-weight: 400;
   font-size: 1.03rem;
   line-height: 1.7;
@@ -68,7 +78,7 @@ b, strong { font-weight: 600; }
   display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); align-items: center; gap: 2.2rem;
   margin-bottom: 1.2rem;
 }
-.side { display: flex; flex-direction: column; gap: 0.35rem; font-family: "Amarante", Georgia, serif; font-size: 1.18rem; letter-spacing: 0.03em; }
+.side { display: flex; flex-direction: column; gap: 0.35rem; font-family: var(--font-display); font-size: 1.18rem; }
 .side-left { align-items: flex-end; text-align: right; }
 .side-right { align-items: flex-start; text-align: left; }
 .side a { color: var(--me); white-space: nowrap; }
@@ -97,7 +107,7 @@ b, strong { font-weight: 600; }
 .portrait .bl { bottom: -11px; left: -11px; transform: scaleY(-1); }
 .portrait .br { bottom: -11px; right: -11px; transform: scale(-1, -1); }
 .site-name {
-  font-family: "Amarante", Georgia, serif; font-style: normal; font-weight: 400;
+  font-family: var(--font-display); font-style: normal; font-weight: 400;
   font-size: 3.1rem; line-height: 1.05; color: var(--text); letter-spacing: 0.01em;
 }
 .site-name .ini {
@@ -106,7 +116,7 @@ b, strong { font-weight: 600; }
 }
 .site-name:hover { text-decoration: none; color: var(--name-hover); }
 .site-role {
-  font-family: "Amarante", Georgia, serif; font-weight: 400;
+  font-family: var(--font-display); font-weight: 400;
   font-size: 1.13rem; line-height: 1.5; letter-spacing: 0.01em; color: var(--muted); margin-top: 0.45rem;
 }
 nav.site-nav {
@@ -114,8 +124,8 @@ nav.site-nav {
   border-top: 1px solid var(--rule); padding: 0.5rem 0 0.55rem;
 }
 nav.site-nav a {
-  font-family: "Amarante", Georgia, serif; font-weight: 400;
-  font-size: 1.32rem; letter-spacing: 0.03em; color: var(--muted);
+  font-family: var(--font-display); font-weight: 400;
+  font-size: 1.32rem; color: var(--muted);
   padding: 0.45rem 0; border-bottom: 2px solid transparent;
 }
 nav.site-nav a:hover { color: var(--link); text-decoration: none; }
@@ -140,7 +150,7 @@ a { transition: color 160ms ease, border-color 160ms ease; }
 
 h2 {
   position: relative;
-  font-family: "Cinzel", Georgia, serif; font-style: normal; font-weight: 500;
+  font-family: var(--font-title); font-style: normal; font-weight: 500;
   font-size: 2.05rem; line-height: 1.15; letter-spacing: 0.04em; color: var(--text);
   margin: 3.4rem 0 1.6rem; padding-bottom: 1.25rem;
 }
@@ -151,16 +161,16 @@ h2::after {
 }
 main > h1 + h2 { margin-top: 0.4rem; }
 h3 {
-  font-family: "Work Sans", "Segoe UI", Arial, sans-serif; font-weight: 600;
+  font-family: var(--font-body); font-weight: 600;
   font-size: 1.28rem; letter-spacing: 0.02em; color: var(--text);
   margin: 2rem 0 0.2rem;
 }
 h3 + .meta { margin-bottom: 0.6rem; }
 p { margin: 0 0 1rem; }
 .meta { color: var(--muted); font-size: 0.98rem; }
-.meta .label { font-family: "Work Sans", "Segoe UI", Arial, sans-serif; font-weight: 600; color: var(--text); }
+.meta .label { font-family: var(--font-body); font-weight: 600; color: var(--text); }
 
-.links { font-family: "Work Sans", "Segoe UI", Arial, sans-serif; font-weight: 400; font-size: 1.05rem; letter-spacing: 0.03em; margin-top: 0.4rem; }
+.links { font-family: var(--font-body); font-weight: 400; font-size: 1.05rem; margin-top: 0.4rem; }
 .links a { margin-right: 1.3rem; white-space: nowrap; }
 
 /* ---------- Dated lists (publications, talks, experience) ---------- */
@@ -171,18 +181,18 @@ ol.entries, ul.entries { list-style: none; padding: 0; margin: 0; }
 }
 .entries li + li { margin-top: 0.35rem; }
 .entries .when {
-  font-family: "Work Sans", "Segoe UI", Arial, sans-serif; font-weight: 400; font-size: 1rem;
+  font-family: var(--font-body); font-weight: 400; font-size: 1rem;
   font-variant-numeric: tabular-nums; color: var(--muted); padding-top: 0.1rem;
 }
 .entries.ranges li { grid-template-columns: 7.6rem 1fr; }
 .org { color: var(--muted); }
 .me { font-weight: 600; color: var(--me); }
 .tag {
-  font-family: "Work Sans", "Segoe UI", Arial, sans-serif; font-weight: 400; font-size: 0.8rem; letter-spacing: 0.02em;
+  font-family: var(--font-body); font-weight: 400; font-size: 0.8rem;
   color: var(--link); border: 1px solid var(--accent); border-radius: 2px;
   padding: 0 0.35rem; margin-left: 0.35rem; white-space: nowrap; vertical-align: 0.1em;
 }
-.doi { font-family: "Work Sans", "Segoe UI", Arial, sans-serif; font-weight: 400; font-size: 0.9rem; letter-spacing: 0.02em; margin-left: 0.25rem; white-space: nowrap; }
+.doi { font-family: var(--font-body); font-weight: 400; font-size: 0.9rem; margin-left: 0.25rem; white-space: nowrap; }
 
 /* ---------- Figures */
 figure.media { max-width: 84%; margin: 1.8rem auto 0.6rem; }
@@ -192,8 +202,15 @@ figure.media.narrow { max-width: 70%; }
 @media (max-width: 640px) { figure.media, figure.media.narrow { max-width: 100%; } }
 figure.media video { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: var(--bg-soft); cursor: pointer; }
 figure.media img { display: block; width: 100%; height: auto; }
-figure.media .paper { background: #fff; padding: 0.55rem; box-sizing: border-box; border: 0; }
+figure.media .paper { background: var(--paper); padding: 0.55rem; box-sizing: border-box; border: 0; }
 figure.media sub { font-size: 0.75em; line-height: 0; }
+
+/* Hallmark polish: page-wide guards and the pressed state */
+html, body { overflow-x: clip; }
+h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+a:active { opacity: 0.72; }
+.theme-toggle:active { transform: scale(0.94); }
+figure.media video:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 
 /* Figures that exist in a dark and a light version */
 :root[data-theme="light"] .for-dark, :root:not([data-theme="light"]) .for-light { display: none; }
@@ -220,7 +237,7 @@ html.theme-anim, html.theme-anim * { transition: background-color 600ms cubic-be
 /* ---------- Footer ---------- */
 footer { border-top: 1px solid var(--rule); color: var(--muted); text-align: center; font-size: 0.95rem; padding: 1.6rem 1rem 2.6rem; }
 footer .sprig { display: block; width: 110px; height: 24px; margin: 0 auto 0.7rem; color: var(--accent); }
-::selection { background: var(--accent); color: #fff; }
+::selection { background: var(--accent); color: var(--on-accent); }
 html { scrollbar-color: var(--scroll) var(--bg); }
 
 /* ---------- Narrow screens: stack the header ---------- */
@@ -246,4 +263,5 @@ html { scrollbar-color: var(--scroll) var(--bg); }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
