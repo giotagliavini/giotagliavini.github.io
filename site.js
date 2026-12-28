@@ -6,6 +6,7 @@ const PAGES = [
   ["research.html",     "Research"],
   ["publications.html", "Publications"],
   ["talks.html",        "Talks & Conferences"],
+  ["outreach.html",     "Outreach"],
 ];
 
 const NAME = "Giorgia Tagliavini";

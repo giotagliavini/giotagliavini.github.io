@@ -212,6 +212,10 @@ a:active { opacity: 0.72; }
 .theme-toggle:active { transform: scale(0.94); }
 figure.media video:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 
+/* Outreach: link that opens an app */
+.app-link { text-align: center; margin-top: 0.9rem; }
+.app-link a { font-weight: 600; font-size: 1.08rem; }
+
 /* Figures that exist in a dark and a light version */
 :root[data-theme="light"] .for-dark, :root:not([data-theme="light"]) .for-light { display: none; }
 :root[data-theme="light"] figure.media .paper { outline: 1px solid var(--rule); }
